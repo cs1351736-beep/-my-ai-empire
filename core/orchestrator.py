@@ -8,7 +8,7 @@ AGENTS = {
     "general": ("General Assistant", general.handle),
 }
 
-def route(task: str) -> dict:
+def route_task(task: str) -> dict:
     agent_key = choose_agent(task)
     agent_name, handler = AGENTS[agent_key]
     return {"agent_key": agent_key, "agent_name": agent_name, "response": handler(task)}
